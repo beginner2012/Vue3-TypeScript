@@ -6,11 +6,17 @@ axios.get(API_GET + '?id=100400')
   .then((res) => {
     console.log(res.data) // 1.2.处理响应结果
   })
+  .catch((err) => {
+    console.error('请求失败:', err.message)
+  })
 
 // 2.方式二：发起一个get请求
 axios.get(API_GET,{params: { id: 100400} })
   .then((res) => {
     console.log(res.data) // 1.2.处理响应结果
+  })
+  .catch((err) => {
+    console.error('请求失败:', err.message)
   })
 
 // 3.方式三：发起一个get请求
@@ -21,4 +27,7 @@ axios.request({
   })
   .then((res) => {
     console.log(res.data) // 1.2.处理响应结果
+  })
+  .catch((err) => {
+    console.error('请求失败:', err.message)
   })

@@ -15,7 +15,7 @@ axios.interceptors.request.use(
   // fn2: 请求发送失败会执行的函数
   (err) => {
     console.log('请求发送错误')
-    return err
+    return Promise.reject(err)
   }
 )
 // 1.axios的响应拦截
@@ -28,12 +28,15 @@ axios.interceptors.response.use(
   // fn2: 数据响应失败（超出 2xx 范围的状态码）
   (err) => {
     console.log('服务器响应失败')
-    return err
+    return Promise.reject(err)
   }
 )
 
 axios.post(API_POST,{ id: 100400})
   .then((res) => {
     console.log(res.data)
+  })
+  .catch((err) => {
+    console.error('请求失败:', err.message)
   })
 

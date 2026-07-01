@@ -6,6 +6,9 @@ axios.post(API_POST,{ id: 100400})
   .then((res) => {
     console.log(res.data) // 处理响应结果
   })
+  .catch((err) => {
+    console.error('请求失败:', err.message)
+  })
 
 // 2.方式二：发起一个post请求
 axios.request({
@@ -15,4 +18,7 @@ axios.request({
   })
   .then((res) => {
     console.log(res.data) // 处理响应结果
+  })
+  .catch((err) => {
+    console.error('请求失败:', err.message)
   })

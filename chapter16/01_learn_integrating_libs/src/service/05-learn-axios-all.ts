@@ -8,3 +8,6 @@ axios
     console.log(res[0].data) // 第一个请求的结果
     console.log(res[1].data) // 第二个请求的结果
   })
+  .catch((err) => {
+    console.error('请求失败:', err.message)
+  })
