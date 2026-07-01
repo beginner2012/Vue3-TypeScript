@@ -1,7 +1,7 @@
-const goods = () => import('@/views/main/product/goods/goods.vue')
-export default {
-  path: '/main/product/goods',
-  name: 'goods',
-  component: goods,
-  children: []
-}
+import { createRouteConfig } from '@/utils/route-config'
+
+export default createRouteConfig(
+  '/main/product',
+  'goods',
+  () => import('@/views/main/product/goods/goods.vue')
+)

@@ -16,21 +16,14 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
 import PageSearch from '@/components/page-search'
 import PageContent from '@/components/page-content'
+import { usePageSearch } from '@/hooks/usePageSearch'
 import { searchFormConfig } from './config/search.config'
 import { contentTableConfig } from './config/content.config'
-const pageContentRef = ref<InstanceType<typeof PageContent>>()
-// 重置
-const handleResetClick = () => {
-  // console.log('handleResetClick')
-  pageContentRef.value?.getPageData()
-}
-// 查询
-const handleQueryClick = (formData: any) => {
-  pageContentRef.value?.getPageData(formData)
-}
+
+const { pageContentRef, handleResetClick, handleQueryClick } = usePageSearch()
+
 // 新建用户
 const handleNewData = () => {
   console.log('handleNewData')

@@ -9,46 +9,55 @@ import {
   editPageData
 } from '@/service/main/system/system'
 
+const pageNames = ['users', 'role', 'goods', 'menu'] as const
+
+function capitalize(str: string): string {
+  return str.charAt(0).toUpperCase() + str.slice(1)
+}
+
+function buildInitialState(): ISystemState {
+  const state: Record<string, any> = {}
+  for (const name of pageNames) {
+    state[`${name}List`] = []
+    state[`${name}Count`] = 0
+  }
+  return state as ISystemState
+}
+
+function buildMutations() {
+  const mutations: Record<string, (state: ISystemState, payload: any) => void> =
+    {}
+  for (const name of pageNames) {
+    mutations[`change${capitalize(name)}List`] = (
+      state: ISystemState,
+      list: any[]
+    ) => {
+      ;(state as any)[`${name}List`] = list
+    }
+    mutations[`change${capitalize(name)}Count`] = (
+      state: ISystemState,
+      count: number
+    ) => {
+      ;(state as any)[`${name}Count`] = count
+    }
+  }
+  return mutations
+}
+
+const DEFAULT_QUERY_INFO = { offset: 0, size: 10 }
+
+function refreshPageList(
+  dispatch: any,
+  pageName: string,
+  queryInfo = DEFAULT_QUERY_INFO
+) {
+  dispatch('getPageListAction', { pageName, queryInfo })
+}
+
 const systemModule: Module<ISystemState, IRootState> = {
   namespaced: true,
-  state() {
-    return {
-      usersList: [],
-      usersCount: 0,
-      roleList: [],
-      roleCount: 0,
-      goodsList: [],
-      goodsCount: 0,
-      menuList: [],
-      menuCount: 0
-    }
-  },
-  mutations: {
-    changeUsersList(state, userList: any[]) {
-      state.usersList = userList
-    },
-    changeUsersCount(state, userCount: number) {
-      state.usersCount = userCount
-    },
-    changeRoleList(state, list: any[]) {
-      state.roleList = list
-    },
-    changeRoleCount(state, count: number) {
-      state.roleCount = count
-    },
-    changeGoodsList(state, list: any[]) {
-      state.goodsList = list
-    },
-    changeGoodsCount(state, count: number) {
-      state.goodsCount = count
-    },
-    changeMenuList(state, list: any[]) {
-      state.menuList = list
-    },
-    changeMenuCount(state, count: number) {
-      state.menuCount = count
-    }
-  },
+  state: buildInitialState,
+  mutations: buildMutations(),
   getters: {
     pageListData(state) {
       return (pageName: string) => {
@@ -63,74 +72,36 @@ const systemModule: Module<ISystemState, IRootState> = {
   },
   actions: {
     async getPageListAction({ commit }, payload: any) {
-      // 1.获取pageUrl
       const pageName = payload.pageName
       const pageUrl = `/${pageName}/list`
 
-      // 2.对页面发送请求
       const pageResult = await getPageListData(pageUrl, payload.queryInfo)
 
-      // 3.将数据存储到state中
       const { list, totalCount } = pageResult.data
-
-      // 4.将pageName改成首字母大小：users => Users
-      const changePageName =
-        pageName.slice(0, 1).toUpperCase() + pageName.slice(1)
+      const changePageName = capitalize(pageName)
       commit(`change${changePageName}List`, list)
       commit(`change${changePageName}Count`, totalCount)
     },
 
     async deletePageDataAction({ dispatch }, payload: any) {
-      // 1.获取pageName和id
-      // pageName -> /users
-      // id -> /users/id
       const { pageName, id } = payload
       const pageUrl = `/${pageName}/${id}`
-
-      // 2.调用删除网络请求
       await deletePageData(pageUrl)
-
-      // 3.重新请求最新的数据
-      dispatch('getPageListAction', {
-        pageName,
-        queryInfo: {
-          offset: 0,
-          size: 10
-        }
-      })
+      refreshPageList(dispatch, pageName)
     },
 
     async createPageDataAction({ dispatch }, payload: any) {
-      // 1.创建数据的请求
       const { pageName, newData } = payload
       const pageUrl = `/${pageName}`
       await createPageData(pageUrl, newData)
-
-      // 2.请求最新的数据
-      dispatch('getPageListAction', {
-        pageName,
-        queryInfo: {
-          offset: 0,
-          size: 10
-        }
-      })
+      refreshPageList(dispatch, pageName)
     },
 
     async editPageDataAction({ dispatch }, payload: any) {
-      // 1.编辑数据的请求
       const { pageName, editData, id } = payload
-      console.log(editData)
       const pageUrl = `/${pageName}/${id}`
       await editPageData(pageUrl, editData)
-
-      // 2.请求最新的数据
-      dispatch('getPageListAction', {
-        pageName,
-        queryInfo: {
-          offset: 0,
-          size: 10
-        }
-      })
+      refreshPageList(dispatch, pageName)
     }
   }
 }

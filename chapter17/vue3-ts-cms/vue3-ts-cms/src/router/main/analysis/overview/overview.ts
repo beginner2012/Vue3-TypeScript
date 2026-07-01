@@ -1,7 +1,7 @@
-const overview = () => import('@/views/main/analysis/overview/overview.vue')
-export default {
-  path: '/main/analysis/overview',
-  name: 'overview',
-  component: overview,
-  children: []
-}
+import { createRouteConfig } from '@/utils/route-config'
+
+export default createRouteConfig(
+  '/main/analysis',
+  'overview',
+  () => import('@/views/main/analysis/overview/overview.vue')
+)

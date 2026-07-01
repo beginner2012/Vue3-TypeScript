@@ -1,7 +1,7 @@
-const category = () => import('@/views/main/product/category/category.vue')
-export default {
-  path: '/main/product/category',
-  name: 'category',
-  component: category,
-  children: []
-}
+import { createRouteConfig } from '@/utils/route-config'
+
+export default createRouteConfig(
+  '/main/product',
+  'category',
+  () => import('@/views/main/product/category/category.vue')
+)
