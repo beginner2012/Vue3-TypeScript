@@ -1,4 +1,4 @@
-class Dep {
+export class Dep {
     constructor() {
       this.subscribers = new Set();
     }
@@ -15,8 +15,8 @@ class Dep {
 }
 
 // const dep = new Dep(); // （用getDep代替了）
-let activeEffect = null;
-function watchEffect(effect) {
+export let activeEffect = null;
+export function watchEffect(effect) {
   activeEffect = effect;
 //   dep.depend(); // 自动依赖收集（移到get函数中实现）
   effect();
@@ -28,7 +28,7 @@ function watchEffect(effect) {
 // 1.创建一个WeakMap对象来存放所有的依赖
 const targetMap = new WeakMap();
 // 2.获取某一个属性对应的依赖set集合
-function getDep(target, key) {
+export function getDep(target, key) {
   // 2.1根据对象(target)取出对应的Map对象
   let depsMap = targetMap.get(target);
   if (!depsMap) {
@@ -46,7 +46,7 @@ function getDep(target, key) {
 }
 
 // vue3对raw进行数据劫持
-function reactive(raw) {
+export function reactive(raw) {
   return new Proxy(raw, {
     get(target, key) { // target === raw
       const dep = getDep(target, key);
@@ -57,6 +57,7 @@ function reactive(raw) {
       const dep = getDep(target, key);
       target[key] = newValue;
       dep.notify();
+      return true;
     }
   })
 }

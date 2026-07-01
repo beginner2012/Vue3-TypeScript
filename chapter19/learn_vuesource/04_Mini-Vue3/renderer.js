@@ -1,4 +1,4 @@
-const h = (tag, props, children) => {
+export const h = (tag, props, children) => {
   // vnode -> javascript对象 -> {}
   return {
     tag,
@@ -8,7 +8,7 @@ const h = (tag, props, children) => {
 }
 
 
-const mount = (vnode, container) => {
+export const mount = (vnode, container) => {
   // vnode -> element
   // 1.创建出真实的原生, 并且在vnode上保留el
   const el = vnode.el = document.createElement(vnode.tag);
@@ -41,7 +41,7 @@ const mount = (vnode, container) => {
   container.appendChild(el);
 }
 
-const patch = (n1, n2) => {
+export const patch = (n1, n2) => {
   if (n1.tag !== n2.tag) {
     const n1ElParent = n1.el.parentElement;
     n1ElParent.removeChild(n1.el);

@@ -1,0 +1,22 @@
+{
+  "name": "vue3-typescript",
+  "version": "1.0.0",
+  "description": "## 前言",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.9",
+    "@vue/test-utils": "^2.4.11",
+    "axios": "^1.18.1",
+    "happy-dom": "^20.10.6",
+    "jsdom": "^28.1.0",
+    "vitest": "^4.1.9",
+    "vue": "^3.5.39"
+  }
+}
