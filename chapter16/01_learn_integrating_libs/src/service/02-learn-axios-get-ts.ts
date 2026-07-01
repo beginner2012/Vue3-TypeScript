@@ -10,10 +10,15 @@ interface IResponseData {
 }
 
 // 2.指定响应结果(res.data)的类型为：IResponseData
-axios.get<IResponseData>(API_GET + "?id=100400").then((res) => {
-  // TS自动推导res类型为：AxiosResponse; res.data类型为：IResponseData
-  console.log(res.data);
-});
+axios
+  .get<IResponseData>(API_GET + "?id=100400")
+  .then((res) => {
+    // TS自动推导res类型为：AxiosResponse; res.data类型为：IResponseData
+    console.log(res.data);
+  })
+  .catch((err) => {
+    console.error("请求失败:", err.message);
+  });
 
 // 3.指定响应结果(res.data)的类型为：IResponseData
 axios
@@ -24,4 +29,7 @@ axios
   })
   .then((res) => {
     console.log(res.data);
+  })
+  .catch((err) => {
+    console.error("请求失败:", err.message);
   });

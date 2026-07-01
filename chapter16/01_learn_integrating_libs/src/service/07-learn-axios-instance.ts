@@ -18,3 +18,6 @@ instance.post(API_POST,{ id: 100400}, {
 .then((res) => {
   console.log(res.data)
 })
+.catch((err) => {
+  console.error('请求失败:', err.message)
+})

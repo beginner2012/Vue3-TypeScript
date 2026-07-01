@@ -15,4 +15,7 @@ hyRequest
   })
   .then((res) => {
     console.log(res);
+  })
+  .catch((err) => {
+    console.error("请求失败:", err.message);
   });

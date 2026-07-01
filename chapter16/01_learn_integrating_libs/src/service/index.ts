@@ -18,7 +18,7 @@ const hyRequest = new HYRequest({
     },
     requestInterceptorCatch: (err) => {
       console.log("单个实例-请求失败的拦截");
-      return err;
+      return Promise.reject(err);
     },
     responseInterceptor: (res) => {
       console.log("单个实例-响应成功的拦截");
@@ -26,7 +26,7 @@ const hyRequest = new HYRequest({
     },
     responseInterceptorCatch: (err) => {
       console.log("单个实例-响应失败的拦截");
-      return err;
+      return Promise.reject(err);
     },
   },
 });

@@ -18,6 +18,8 @@
         // 2.处理异步的结果
         promise.then((res)=>{
           console.log(res)
+        }).catch((err)=>{
+          console.error('获取UUID失败:', err.message)
         })
       })
       return {  }
